@@ -715,5 +715,70 @@ section[aria-labelledby="transactions-heading"] .actions .button-small {
             }
         }, true);
     </script>
+
+<!-- budget-validation-en-start -->
+<script>
+(() => {
+    const initialiseBudgetValidation = () => {
+        const budgetInput = document.getElementById("budget");
+
+        if (!budgetInput) return;
+
+        // Remove previous inline validation handlers.
+        budgetInput.removeAttribute("oninvalid");
+        budgetInput.removeAttribute("oninput");
+
+        const updateBudgetMessage = () => {
+            budgetInput.setCustomValidity("");
+
+            const validity = budgetInput.validity;
+
+            if (validity.badInput) {
+                budgetInput.setCustomValidity(
+                    "Please enter a valid number."
+                );
+            } else if (validity.valueMissing) {
+                budgetInput.setCustomValidity(
+                    "Please enter a budget amount."
+                );
+            } else if (validity.rangeUnderflow) {
+                budgetInput.setCustomValidity(
+                    "Budget must be 0 or greater."
+                );
+            } else if (validity.rangeOverflow) {
+                budgetInput.setCustomValidity(
+                    "Budget exceeds the allowed maximum."
+                );
+            } else if (validity.stepMismatch) {
+                budgetInput.setCustomValidity(
+                    "Please enter an amount with no more than two decimal places."
+                );
+            }
+        };
+
+        budgetInput.addEventListener("input", updateBudgetMessage);
+        budgetInput.addEventListener("change", updateBudgetMessage);
+        budgetInput.addEventListener("invalid", updateBudgetMessage);
+
+        if (budgetInput.form) {
+            budgetInput.form.addEventListener("reset", () => {
+                budgetInput.setCustomValidity("");
+            });
+        }
+    };
+
+    if (document.readyState === "loading") {
+        document.addEventListener(
+            "DOMContentLoaded",
+            initialiseBudgetValidation,
+            { once: true }
+        );
+    } else {
+        initialiseBudgetValidation();
+    }
+})();
+</script>
+<!-- budget-validation-en-end -->
+
 </body>
 </html>

@@ -37,9 +37,10 @@ pkg install python sqlite
 
 Clone the repository to your local machine using the following command:
 
+Verified on Windows with Python 3.13.17 and Flask 3.1.3.
 ```bash
-git clone https://github.com/pravashdas/personal-finance-manager.git
-cd personal-finance-manager
+git clone https://github.com/LXT126/SimpleBudget.git
+cd SimpleBudget
 
 ```
 
@@ -80,10 +81,10 @@ sudo apt install python3 sqlite3
 
 ### Clone the Repository
 ```bash
-git clone https://github.com/pravashdas/personal-finance-manager.git
+git clone https://github.com/LXT126/SimpleBudget.git
 ```
 ```bash
-cd personal-finance-manager
+cd SimpleBudget
 ```
 
 ### Install Dependencies
@@ -117,11 +118,11 @@ chmod +x run_app.sh
 
 ### Clone the Repository
 ``` bash
-git clone https://github.com/pravashdas/personal-finance-manager.git
+git clone https://github.com/LXT126/SimpleBudget.git
 ```
 
 ``` bash
-cd personal-finance-manager
+cd SimpleBudget
 ```
 
 ### Install Dependencies
@@ -134,7 +135,7 @@ pip install -r requirements.txt
 
 If using Command Prompt or PowerShell:
 ``` bash
-python run_app.py
+python app.py
 ```
 ### Alternatively, you can manually set the environment variable and start the Flask server:
 ``` bash

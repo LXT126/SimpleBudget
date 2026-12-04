@@ -151,6 +151,7 @@ class MonthSelectionTests(AccountTestCase):
 
     def test_default_current_month(self):
         today = date.today()
+        self.clock.today.return_value = today       
 
         self.insert_transaction(
             today.isoformat(),
